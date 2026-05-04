@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHICMUSE - Style That Speaks You</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C18E8E', 
+                        secondary: '#F5F5F5',
+                        accent: '#E5D3D0', 
+                        dark: '#333333',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<script>
+    //untuk di hp agar navbarnya terlihat
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    //ikon pencarian
+    function toggleSearch() {
+        const searchBar = document.getElementById('search-bar');
+        searchBar.classList.toggle('hidden');
+    }
+
+    // untuk keranjang
+   function toggleCart() {
+    const cartSidebar = document.getElementById('cart-sidebar');
+    if (cartSidebar) {
+        // untuk memunculkan/tidak muncul
+        cartSidebar.classList.toggle('hidden');
+        // jika buka keranjang, lainnya blur
+        if (!cartSidebar.classList.contains('hidden')) {
+            //agar tidak bisa di scroll
+            document.body.style.overflow = 'hidden';
+        } else {
+            //agar bisa kembali di scroll
+            document.body.style.overflow = 'auto';
+        }
+    }
+}
+  //sroll navbar
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 50) {
+            nav.classList.add('shadow-md');
+        } else {
+            nav.classList.remove('shadow-md');
+        }
+    });
+</script>
+
+<body class="bg-white font-sans text-dark">
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex flex-col">
+                <span class="font-serif text-2xl tracking-widest font-bold">CHICMUSE</span>
+                <span class="text-[10px] tracking-[0.2em] uppercase -mt-1 text-gray-500">Fashion & Apparel</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium text-sm">
+                <a href="#home" class="hover:text-primary transition">Home</a>
+                <a href="#about" class="hover:text-primary transition">About</a>
+                <a href="#collection" class="hover:text-primary transition">Collection</a>
+                <a href="#testimonials" class="hover:text-primary transition">Testimonials</a>
+                <a href="#contact" class="hover:text-primary transition">Contact</a>
+            </div>
+            <div class="flex items-center space-x-5 text-lg">
+                <button onclick="toggleSearch()" class="hover:text-primary">
+    <i class="fa-solid fa-magnifying-glass"></i>
+</button>
+                <div class="relative">
+                    <button onclick="toggleCart()" class="hover:text-primary"><i class="fa-solid fa-bag-shopping"></i></button>
+                    <span class="absolute -top-2 -right-2 bg-primary text-white text-[10px] rounded-full h-4 w-4 flex items-center justify-center">2</span>
+                </div>
+            </div>
+        </div>
+ <div id="search-bar" class="hidden absolute top-full left-0 w-full bg-white p-4 shadow-lg border-b border-gray-100">
+    <div class="container mx-auto">
+        <input type="text" placeholder="Cari gaya kamu..." class="w-full px-4 py-2 bg-gray-100 rounded-lg outline-none focus:ring-2 focus:ring-primary">
+    </div>
+</div>
+    </nav>
+
+   <!--keranjang-->
+<div id="cart-sidebar" class="fixed inset-0 z-[60] hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/30 backdrop-blur-sm"></div>
+    
+    <!-- Panel Keranjang -->
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col transform transition-transform">
+        <div class="p-6 border-b flex justify-between items-center">
+            <h3 class="font-serif text-xl font-bold">Shopping Bag (2)</h3>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-dark"><i class="fa-solid fa-xmark text-2xl"></i></button>
+        </div>
+        
+        <!-- produk -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            <!-- Item 1 -->
+            <div class="flex space-x-4 border-b pb-4">
+                <img src="blazer.jpeg" class="w-20 h-24 object-cover rounded-lg">
+                <div class="flex-1">
+                    <h4 class="font-bold text-sm text-dark">Blazer Oversize</h4>
+                    <p class="text-xs text-gray-400 mt-1">Size: M | Color: Cream</p>
+                    <p class="text-primary font-bold mt-2">Rp249.000</p>
+                </div>
+                 <img src="dress.jpeg" class="w-20 h-24 object-cover rounded-lg">
+                <div class="flex-1">
+                    <h4 class="font-bold text-sm text-dark">Dress Daily Elegant</h4>
+                    <p class="text-xs text-gray-400 mt-1">Size: s | Color: White</p>
+                    <p class="text-primary font-bold mt-2">Rp762.000</p>
+                </div>
+            </div>
+        </div>
+
+        <!--harga-->
+        <div class="p-6 border-t bg-gray-50">
+            <div class="flex justify-between mb-4">
+                <span class="text-gray-500 font-medium">Subtotal</span>
+                <span class="font-bold text-xl text-primary">Rp1.011.000</span>
+            </div>
+            <button class="w-full bg-primary text-white py-4 rounded-full font-bold hover:bg-opacity-90 transition shadow-lg tracking-widest text-xs">CHECKOUT SEKARANG</button>
+        </div>
+    </div>
+</div>
+
+    <header id="home" class="relative bg-secondary overflow-hidden">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center min-h-[600px]">
+            <div class="w-full md:w-1/2 pt-12 pb-8 md:py-0 z-10">
+                <span class="text-primary font-bold tracking-widest text-sm uppercase">New Collection</span>
+                <h1 class="font-serif text-6xl md:text-8xl mt-4 mb-6 leading-tight">Style That <br> Speaks You</h1>
+                <p class="text-gray-600 max-w-md mb-8 text-lg">Fashion pilihan untuk setiap momen spesialmu. Tampil percaya diri, tampil berbeda.</p>
+                <div class="flex space-x-4">
+                    <button class="bg-primary text-white px-8 py-3 rounded-full font-bold hover:bg-opacity-90 transition shadow-lg">BELI SEKARANG</button>
+                    <button class="border border-gray-300 bg-white px-8 py-3 rounded-full font-bold hover:bg-gray-50 transition">CEK KOLEKSI</button>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4 mt-12">
+                    <div class="flex items-center space-x-2 text-[11px] md:text-xs text-gray-500">
+                        <i class="fa-solid fa-truck text-xl"></i>
+                        <span>Gratis Ongkir <br> <b>Min. pembelian 200K</b></span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-[11px] md:text-xs text-gray-500 border-x border-gray-300 px-4">
+                        <i class="fa-solid fa-award text-xl"></i>
+                        <span>Kualitas Terbaik <br> <b>Bahan pilihan premium</b></span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-[11px] md:text-xs text-gray-500">
+                        <i class="fa-solid fa-rotate-left text-xl"></i>
+                        <span>Garansi 7 Hari <br> <b>Pengembalian mudah</b></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="w-full md:w-1/2 relative">
+                <img src="model.jpeg">
+                <div class="absolute bottom-10 right-0 glass-effect p-4 rounded-xl flex items-center space-x-3 max-w-[250px]">
+                    <div class="bg-white/50 p-2 rounded-lg">✨</div>
+                    <div>
+                        <h4 class="font-bold text-sm">Fashion & Apparel</h4>
+                        <p class="text-[10px] text-gray-600">Modern, Minimalis, Elegan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="py-20 container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="w-full md:w-1/2">
+                <div class="relative group overflow-hidden rounded-2xl shadow-2xl">
+                    <img src="interior.jpeg" class="w-full h-[400px] object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="font-serif text-white text-3xl border-2 border-white p-4">CHICMUSE</span>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2">
+                <span class="text-primary font-bold tracking-widest text-xs uppercase">About Our Brand</span>
+                <h2 class="font-serif text-4xl mt-4 mb-6 leading-snug">Gaya Modern untuk <br> Kamu yang Spesial</h2>
+                <p class="text-gray-600 mb-8 leading-relaxed">
+                    CHICMUSE hadir untuk memberikan pilihan fashion berkualitas dengan desain modern, minimalis, dan elegan. Kami percaya setiap orang berhak tampil terbaik setiap hari.
+                </p>
+                <div class="grid grid-cols-3 gap-6">
+                    <div>
+                        <div class="flex items-center space-x-2 text-primary text-xl mb-1">
+                            <i class="fa-regular fa-heart"></i>
+                            <span class="font-bold text-dark font-serif text-2xl">1000+</span>
+                        </div>
+                        <p class="text-xs text-gray-400">Pelanggan Puas</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2 text-primary text-xl mb-1">
+                            <i class="fa-solid fa-shirt"></i>
+                            <span class="font-bold text-dark font-serif text-2xl">500+</span>
+                        </div>
+                        <p class="text-xs text-gray-400">Produk Terjual</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2 text-primary text-xl mb-1">
+                            <i class="fa-regular fa-star"></i>
+                            <span class="font-bold text-dark font-serif text-2xl">4.8 / 5</span>
+                        </div>
+                        <p class="text-xs text-gray-400">Rating Produk</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="collection" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h3 class="text-center font-bold uppercase tracking-[0.3em] text-primary mb-12">Produk Unggulan</h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="group bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition">
+                    <div class="relative overflow-hidden rounded-lg mb-4 h-64 bg-secondary">
+                        <img src="blazer.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <button class="absolute top-3 right-3 text-gray-400 hover:text-red-500 bg-white/80 p-2 rounded-full transition"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-bold text-sm mb-1">Blazer Oversize</h4>
+                        <p class="text-gray-500 text-sm mb-4">Rp249.000</p>
+                        <button class="w-full border border-gray-200 py-2 rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition uppercase">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="group bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition">
+                    <div class="relative overflow-hidden rounded-lg mb-4 h-64 bg-secondary">
+                        <img src="jacket.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <button class="absolute top-3 right-3 text-gray-400 hover:text-red-500 bg-white/80 p-2 rounded-full transition"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-bold text-sm mb-1">Denim Jacket</h4>
+                        <p class="text-gray-500 text-sm mb-4">Rp236.000</p>
+                        <button class="w-full border border-gray-200 py-2 rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition uppercase">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="group bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition">
+                    <div class="relative overflow-hidden rounded-lg mb-4 h-64 bg-secondary">
+                        <img src="dress.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <button class="absolute top-3 right-3 text-gray-400 hover:text-red-500 bg-white/80 p-2 rounded-full transition"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-bold text-sm mb-1">Dress Daily Elegant</h4>
+                        <p class="text-gray-500 text-sm mb-4">Rp762.000</p>
+                        <button class="w-full border border-gray-200 py-2 rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition uppercase">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="group bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition">
+                    <div class="relative overflow-hidden rounded-lg mb-4 h-64 bg-secondary">
+                        <img src="hoodie.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <button class="absolute top-3 right-3 text-gray-400 hover:text-red-500 bg-white/80 p-2 rounded-full transition"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-bold text-sm mb-1">Hoodie Basic</h4>
+                        <p class="text-gray-500 text-sm mb-4">Rp199.000</p>
+                        <button class="w-full border border-gray-200 py-2 rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition uppercase">Beli Sekarang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-20 container mx-auto px-6">
+        <h3 class="text-center font-bold uppercase tracking-[0.3em] text-primary mb-12">Testimonials</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-gray-50 p-8 rounded-2xl relative">
+                <div class="flex items-center space-x-4 mb-4">
+                    <img src="Park Ji-hu.jpeg" class="w-12 h-12 rounded-full border-2 border-white shadow-md">
+                    <div>
+                        <h5 class="font-bold text-sm">Park Ji-hu</h5>
+                        <div class="flex text-yellow-400 text-[10px]">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-sm italic text-gray-600">"Bahannya bagus banget, nyaman dipakai dan sesuai foto!"</p>
+            </div>
+            <div class="bg-gray-50 p-8 rounded-2xl relative">
+                <div class="flex items-center space-x-4 mb-4">
+                    <img src="Lee Won-hee.jpeg" class="w-12 h-12 rounded-full border-2 border-white shadow-md">
+                    <div>
+                        <h5 class="font-bold text-sm">Lee Won-hee.</h5>
+                        <div class="flex text-yellow-400 text-[10px]">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-sm italic text-gray-600">"Modelnya kekinian dan pas di badan. Pasti beli lagi!"</p>
+            </div>
+            <div class="bg-gray-50 p-8 rounded-2xl relative">
+                <div class="flex items-center space-x-4 mb-4">
+                    <img src="Ahyeon.jpeg" class="w-12 h-12 rounded-full border-2 border-white shadow-md">
+                    <div>
+                        <h5 class="font-bold text-sm">Jung Ah-yeon</h5>
+                        <div class="flex text-yellow-400 text-[10px]">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-sm italic text-gray-600">"Packaging rapi, pengiriman cepat, pelayanan ramah."</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-16 items-center">
+                    
+                    <!-- Sisi Kiri: Teks -->
+                    <div class="w-full md:w-5/12 space-y-6">
+                        <span class="text-primary font-bold tracking-[0.2em] text-xs uppercase italic">Say Hello</span>
+                        <h2 class="font-serif text-5xl md:text-6xl leading-tight">Mari Bicara <br> Tentang Gaya.</h2>
+                        <p class="text-gray-500 leading-relaxed">
+                            Punya pertanyaan seputar produk atau butuh saran fashion? Tim kami siap membantu Anda tampil mempesona.
+                        </p>
+                        
+                        <div class="pt-6 space-y-4">
+                            <div class="flex items-center space-x-4 group">
+                                <div class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center group-hover:border-primary transition duration-300">
+                                    <i class="fa-solid fa-envelope text-xs"></i>
+                                </div>
+                                <span class="text-sm font-medium">hello@chicmuse.id</span>
+                            </div>
+                            <div class="flex items-center space-x-4 group">
+                                <div class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center group-hover:border-primary transition duration-300">
+                                    <i class="fa-brands fa-whatsapp text-xs"></i>
+                                </div>
+                                <span class="text-sm font-medium">+62 812 3456 7890</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full md:w-7/12">
+                        <form action="#" class="grid grid-cols-1 gap-8">
+                            <div class="relative">
+                                <input type="text" name="name" class="peer w-full border-b border-gray-300 py-3 focus:outline-none focus:border-primary transition-colors placeholder-transparent" placeholder="Nama">
+                                <label class="absolute left-0 -top-3.5 text-gray-500 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-primary peer-focus:text-xs">Nama Lengkap</label>
+                            </div>
+                            
+                            <div class="relative">
+                                <input type="email" name="email" class="peer w-full border-b border-gray-300 py-3 focus:outline-none focus:border-primary transition-colors placeholder-transparent" placeholder="Email">
+                                <label class="absolute left-0 -top-3.5 text-gray-500 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-primary peer-focus:text-xs">Alamat Email</label>
+                            </div>
+
+                            <div class="relative">
+                                <textarea name="message" rows="3" class="peer w-full border-b border-gray-300 py-3 focus:outline-none focus:border-primary transition-colors placeholder-transparent" placeholder="Pesan"></textarea>
+                                <label class="absolute left-0 -top-3.5 text-gray-500 text-xs uppercase tracking-widest transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-primary peer-focus:text-xs">Apa yang ingin Anda tanyakan?</label>
+                            </div>
+
+                            <div class="pt-4">
+                                <button type="submit" class="bg-dark text-white px-10 py-4 rounded-full text-xs font-bold tracking-[0.2em] hover:bg-primary transition duration-500 shadow-xl">
+                                    KIRIM PESAN <i class="fa-solid fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-accent text-dark pt-16 pb-8">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/20 pb-12 mb-8">
+            <div class="space-y-4">
+                <h4 class="font-serif text-2xl font-bold">CHICMUSE</h4>
+                <p class="text-sm opacity-70">Tampil percaya diri setiap hari dengan pilihan fashion terbaik dari CHICMUSE.</p>
+                <div class="flex space-x-4 text-xl">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4 uppercase text-xs tracking-widest">Link Cepat</h5>
+                <ul class="text-sm space-y-2 opacity-70">
+                    <li><a href="#home" class="hover:underline">Home</a></li>
+                    <li><a href="#about" class="hover:underline">About</a></li>
+                    <li><a href="#collection" class="hover:underline">Collection</a></li>
+                    <li><a href="#testimonials" class="hover:underline">Testimonials</a></li>
+                    <li><a href="#contact" class="hover:underline">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4 uppercase text-xs tracking-widest">Bantuan</h5>
+                <ul class="text-sm space-y-2 opacity-70">
+                    <li><a href="#" class="hover:underline">Cara Belanja</a></li>
+                    <li><a href="#" class="hover:underline">Pembayaran</a></li>
+                    <li><a href="#" class="hover:underline">Pengiriman</a></li>
+                    <li><a href="#" class="hover:underline">Pengembalian</a></li>
+                    <li><a href="#" class="hover:underline">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h5 class="font-bold mb-4 uppercase text-xs tracking-widest">Kontak</h5>
+                <p class="text-sm flex items-center space-x-3"><i class="fa-solid fa-phone"></i> <span>0812-3456-7890</span></p>
+                <p class="text-sm flex items-center space-x-3"><i class="fa-solid fa-envelope"></i> <span>hello@chicmuse.id</span></p>
+                <p class="text-sm flex items-center space-x-3"><i class="fa-solid fa-location-dot"></i> <span>Jl. Mawar No.123, Bandung</span></p>
+            </div>
+        </div>
+        <p class="text-center text-[10px] uppercase tracking-[0.2em] opacity-50">© 2024 CHICMUSE. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+       //efek scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
